@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PR Message Generator Settings</title>
+  <style>
+    body { 
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+      padding: 20px; 
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #f6f8fa;
+    }
+    .container {
+      background: white;
+      padding: 24px;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    h2 { 
+      color: #24292f; 
+      margin-top: 0;
+      border-bottom: 1px solid #d1d9e0;
+      padding-bottom: 8px;
+    }
+    label { 
+      display: block; 
+      margin-top: 16px; 
+      font-weight: 600;
+      color: #24292f;
+    }
+    .description {
+      font-size: 12px;
+      color: #656d76;
+      margin-top: 4px;
+      margin-bottom: 8px;
+    }
+    input[type="text"], input[type="url"] { 
+      width: 100%; 
+      padding: 8px 12px;
+      border: 1px solid #d1d9e0;
+      border-radius: 6px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    textarea { 
+      width: 100%; 
+      height: 120px; 
+      padding: 8px 12px;
+      border: 1px solid #d1d9e0;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+      box-sizing: border-box;
+      resize: vertical;
+    }
+    button { 
+      background-color: #1f883d;
+      color: white;
+      border: 1px solid #1f883d;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 16px;
+    }
+    button:hover {
+      background-color: #1a7f37;
+    }
+    .template-help {
+      background-color: #f6f8fa;
+      border: 1px solid #d1d9e0;
+      border-radius: 6px;
+      padding: 12px;
+      margin-top: 8px;
+      font-size: 12px;
+    }
+    .template-help code {
+      background-color: #fff;
+      padding: 2px 4px;
+      border-radius: 3px;
+      font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>PR Message Generator Settings</h2>
+    
+    <label>
+      JIRA Ticket Prefix:
+      <div class="description">Enter multiple prefixes separated by commas (e.g., "PROJ,TICKET"). Hyphens (-) will be added automatically.</div>
+      <input type="text" id="jiraPrefix" placeholder="e.g., PROJ" />
+    </label>
+
+    <label>
+      JIRA Base URL:
+      <div class="description">The base URL for your JIRA instance to create ticket links</div>
+      <input type="url" id="jiraBaseUrl" placeholder="https://your-company.atlassian.net/browse/" />
+    </label>
+
+    <label>
+      Message Template:
+      <div class="description">Customize your PR message template using the variables below</div>
+      <textarea id="messageTemplate" placeholder="Enter your message template..."></textarea>
+    </label>
+
+    <div class="template-help">
+      <strong>Available Variables:</strong><br>
+      <code>{{jiraTicket}}</code> - JIRA ticket number only (e.g., PROJ-123)<br>
+      <code>{{jiraUrl}}</code> - JIRA ticket URL only (e.g., https://jira.../PROJ-123)<br>
+      <code>{{projectName}}</code> - Project name extracted from GitHub<br>
+      <code>{{prUrl}}</code> - Current PR URL<br>
+      <code>{{prTitle}}</code> - PR title (e.g., Add user authentication)
+    </div>
+
+    <button id="save">Save Settings</button>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+/* GitHub PR Message Generator Button Styles */
+
+#generate-pr-message {
+  margin-left: 8px;
+}
+
+/* Success state styling */
+#generate-pr-message.success-state {
+  /* GitHub's success button styling will be handled by Button--success class */
+}
+
+/* Custom hover states if needed (GitHub classes should handle most of this) */
+#generate-pr-message:hover {
+  /* Additional hover styling if needed */
+}
+
+#generate-pr-message:active {
+  /* Additional active styling if needed */
+} 
